@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\soso}{\genfrac{}{}{}{3}{\mathrm{sofic}}{\mathrm{sofic}}}
+\DeclareMathOperator{\spr}{spr}
+
+\title{Entropy and periodic points of sofic shifts modulo sofic equivalence relations}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kopra and Salo ask whether the entropy of a sofic shift modulo a sofic equivalence relation is computable and is always
+the logarithm of a root of a Perron number, and whether such a system has finitely many periodic points of each period
+and a rational zeta function. We answer both questions for two-sided shifts. The exponential of the entropy is the
+spectral radius of a nonnegative integer matrix computable from the presentations, so the entropies that occur are
+exactly those of shifts of finite type. Every iterate has finitely many fixed points, and the zeta function is
+$\N$-rational. The equivalence classes may be infinite: for the zeta function we choose, equivariantly and definably,
+boundedly many points in every class and apply Reutenauer's theorem on cyclic rational relations.
+\end{abstract}
+
+\section{Introduction}
+
+Let $Y$ be a two-sided subshift and let $E\subseteq Y\times Y$ be an equivalence relation that is itself a subshift of
+$(A\times A)^\Z$. The shift then acts on the space of classes $Y/E$. When $Y$ and $E$ are shifts of finite type these are
+the finitely presented systems introduced by Fried \cite{Fried}, who showed that their zeta functions are rational.
+Kopra and Salo \cite{KS} extended the construction to other classes of shifts: when $Y$ and $E$ are sofic they call the
+quotient sofically presented, and they write $\soso$ for the class of these systems. Here the equivalence classes can be
+infinite. In the last section of \cite{KS} the authors write that they do not know what these systems actually are, or
+even what their entropies are, and they ask:
+
+\begin{quote}
+\textbf{Question 12.3.} Is the topological entropy of a $\soso$ system computable from the (sofic\,:\,sofic)
+representation (in some natural sense)? What type of number is it, in particular is it always the logarithm of a root
+of a Perron number?
+
+\textbf{Question 12.7.} What can be said about the number of periodic points in a $\soso$? Are there finitely many
+periodic points of a given period? Is the Artin--Mazur $\zeta$-function rational?
+\end{quote}
+
+Their questions concern both acting monoids $\N$ and $\Z$, and they record that Boyle had considered
+Question~12.7 \cite[Acknowledgements]{KS}. We answer the questions for $\Z$. A Perron number is a real algebraic
+integer $\lambda\ge1$ that is strictly larger in modulus than its other algebraic conjugates. Lind \cite{Lind} showed
+that the entropies of shifts of finite type are exactly the numbers $\log\lambda$ with $\lambda$ a positive root of a
+Perron number.
+
+\begin{theorem}\label{thm:entropy}
+Let $Y\subseteq A^\Z$ and $E\subseteq(A\times A)^\Z$ be sofic shifts with $Y\neq\varnothing$ and $E\subseteq Y\times Y$
+an equivalence relation, and let $T$ be the homeomorphism of $X=Y/E$ induced by the shift. Then $\exp h(T)$ is the
+spectral radius of a nonnegative integer matrix that is computable from labelled graphs presenting $Y$ and $E$.
+Consequently $h(T)$ is computable from the two presentations, and $\exp h(T)$ is a positive root of a Perron number.
+\end{theorem}
+
+Taking for $E$ the equality relation on a shift of finite type shows that every value allowed by Lind's theorem occurs,
+so the entropies of systems in $\soso$ are exactly the entropies of shifts of finite type (Corollary~\ref{cor:values}).
+
+\begin{theorem}\label{thm:zeta}
+In the setting of Theorem~\ref{thm:entropy}, the number $N_n$ of fixed points of $T^n$ is finite for every $n\ge1$, and
+the Artin--Mazur zeta function
+\[
+\zeta_T(z)=\exp\Bigl(\sum_{n\ge1}\frac{N_n}{n}z^n\Bigr)
+\]
+is $\N$-rational; in particular it is a rational function with integer coefficients.
+\end{theorem}
+
+Kopra and Salo observe that there are finitely many periodic points of each period when $E$ has finite classes, and
+they ask whether every system in $\soso$ has a presentation with finite classes. The proofs here do not need one. For the entropy, a periodic point of the quotient may have lifts of many periods, and the proof counts classes
+of periodic points of $Y$ rather than points (Section~\ref{sec:entropy}). For the zeta function we choose in every class
+$C$ a nonempty set $\Theta(C)$ of at most $2^q$ points, where $q$ is the number of vertices of a graph presenting $E$, so
+that $\Theta(\sigma C)=\sigma\Theta(C)$ and the union of the sets $\Theta(C)$ is definable in monadic second-order logic
+(Section~\ref{sec:zeta}). The restriction of $E$ to the periodic points of this union is then a cyclic rational relation
+with classes of bounded size, and Reutenauer's theorem \cite[Theorem~3.1]{Reu} gives $\N$-rationality. Reutenauer used the
+same theorem to prove $\N$-rationality for finitely presented systems \cite[Theorem~4.1]{Reu}, extending Fried's result.
+For shifts of finite type the zeta function is rational by Bowen and Lanford \cite{BL}, and for sofic shifts by Coven
+and Paul \cite{CP}; for rational cyclic languages rationality is due to Berstel and Reutenauer \cite{BR}, and
+$\N$-rationality to Reutenauer \cite[Theorem~2.1]{Reu}. He has addressed several other questions of Section~12 of Kopra and Salo's paper: Questions~12.4 and~12.6 in
+\cite{He124,He126}, and Questions~12.8 and~12.9 in \cite{He128,He129}.
+
+Section~\ref{sec:setting} fixes notation, Section~\ref{sec:entropy} proves Theorem~\ref{thm:entropy}, Section~\ref{sec:zeta}
+proves Theorem~\ref{thm:zeta}, and Section~\ref{sec:open} lists open problems.
+
+\section{Setting}\label{sec:setting}
+
+Throughout, $A$ is a finite alphabet, $\sigma$ is the left shift, and a sofic shift is the set of labels of bi-infinite
+paths in a finite directed graph with edges labelled by letters. Let $Y\subseteq A^\Z$ be a nonempty sofic shift and
+$E\subseteq(A\times A)^\Z$ a sofic shift with $E\subseteq Y\times Y$ that is an equivalence relation on $Y$. If one is
+given instead a sofic $R$ such that $R\cap(Y\times Y)$ is an equivalence relation, one takes $E=R\cap(Y\times Y)$, which
+is sofic and is presented by the product of the graphs. Fix a graph $\mathcal G$ with $s$ vertices presenting $Y$ and a
+graph $\mathcal H$ with $q$ vertices, labelled by $A\times A$, presenting $E$.
+
+Since $E$ is closed and invariant under $\sigma$ and $\sigma^{-1}$, the quotient $X=Y/E$ is a compact Hausdorff space and
+$T[y]=[\sigma y]$ is a homeomorphism of $X$; we write $\pi\colon Y\to X$ for the quotient map. The space $X$ is also
+metrizable: the sets $X\setminus\pi(Y\setminus U)$, for $U$ a finite union of cylinders, are open and form a countable
+base, because every class is compact. The entropy $h(T)$ is the topological entropy defined by open covers.
+
+For a nonempty word $u$ we write $u^\Z$ for the periodic point of $A^\Z$ that repeats $u$ with its first letter at
+coordinate $0$. For words $u,v$ of equal length let $M(u,v)$ be the $q\times q$ Boolean matrix whose entry $(i,j)$ is $1$
+when $\mathcal H$ has a path from $i$ to $j$ labelled by the pair $(u,v)$. A finite automaton reading $(u,v)$ letter by
+letter can keep track of $M(u,v)$.
+
+\section{The entropy}\label{sec:entropy}
+
+For $n\ge1$ let $L_n$ be the set of labels of closed paths of length $n$ in $\mathcal G$, and put
+\[
+p_n=\bigl|\{\pi(u^\Z):u\in L_n\}\bigr|,\qquad \rho=\limsup_{n\to\infty}p_n^{1/n}.
+\]
+A cycle of $\mathcal G$ gives $p_n\ge1$ for all multiples of its length, so $1\le\rho\le|A|$. Thus $p_n$ counts the
+classes of $E$ that contain a point $u^\Z$ with $u\in L_n$; it does not count the periodic points of $X$.
+
+\begin{lemma}\label{lem:upper}
+$h(T)\le\log\rho$.
+\end{lemma}
+
+\begin{proof}
+Fix a finite open cover $\mathcal U$ of $X$ and a compatible metric on $X$, and let $\delta>0$ be a Lebesgue number of
+$\mathcal U$. By uniform continuity there is $r\ge0$ such that two points of $Y$ that agree on $[-r,r]$ have images at
+distance less than $\delta/3$. Fix $\lambda>\rho$ and $C_\lambda\ge1$ with $p_k\le C_\lambda\lambda^k$ for all $k$.
+
+Let $y\in Y$ and choose a path of $\mathcal G$ presenting it. On the coordinates $[-r,n-1+r]$ the path visits each strongly
+connected component of $\mathcal G$ in at most one stretch, so it has at most $s-1$ edges between components and at most
+$s$ stretches inside components. Record the positions of the crossing edges and the end vertices of the stretches; the
+number of possible records is bounded by a polynomial in $n$. For a stretch of length $m\ge1$ with label $u$, fix a path of
+length $\ell\le s-1$ from its last vertex back to its first one inside the component, with label $c$ (empty if the two
+vertices agree), and record the point $\pi((uc)^\Z)$; by the definition of $p_n$ there are at most $p_{m+\ell}$
+possibilities. Finally record the label of $y$ on every window $[j-r,j+r]$, $0\le j<n$, that is not contained in a single
+stretch of positive length; each such window contains a crossing edge, so there are at most $(s-1)(2r+1)$ of them, and the number of
+possible labels is bounded independently of $n$.
+
+If $[j-r,j+r]$ lies in a stretch starting at $a$, then $T^j\pi(y)$ is within $\delta/3$ of $T^{j-a}\pi((uc)^\Z)$, which
+is determined by the record. Hence the points $\pi(y)$ with the same record have, at every time $0\le j<n$, images under
+$T^j$ in a set of diameter at most $2\delta/3$, and so they lie in a single member of
+$\bigvee_{j=0}^{n-1}T^{-j}\mathcal U$. For fixed positions and vertices, the number of records of the periodic points is
+at most $C_\lambda^s\lambda^{n+2r+s(s-1)}$, since the stretch lengths add up to at most $n+2r$. So this join has a subcover
+whose size is a polynomial in $n$ times $\lambda^n$. Hence the entropy of $T$ relative to $\mathcal U$ is at most
+$\log\lambda$, and letting $\lambda\downarrow\rho$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+For every $n\ge1$ with $p_n>0$,
+\[
+nh(T)\ \ge\ \log p_n-\log\bigl(s\,2^{q^2}q^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The idea is to embed a full shift on many words of length $n$ into $Y$ and to show that $E$ identifies only boundedly
+many of its symbols at each index, so that the quotient keeps most of the entropy of the full shift.
+
+Choose one word of $L_n$ for each of the $p_n$ points $\pi(u^\Z)$, together with a base vertex of a closed path labelled
+by it. Group the chosen words by base vertex and by the matrix $M(u,u)$. There are at most $s2^{q^2}$ groups, so some
+group $B$ has $|B|\ge p_n/(s2^{q^2})$.
+
+Concatenating words of $B$ gives a continuous map $\iota\colon B^\Z\to Y$ with the word at index $0$ starting at
+coordinate $0$; all concatenations are legal because the words share a base vertex. With $S$ the shift on $B^\Z$ and
+$\psi=\pi\circ\iota$ we have $\psi S=T^n\psi$, so $W=\psi(B^\Z)$ is a compact $T^n$-invariant subset of $X$. Two sequences
+$x,x'\in B^\Z$ have the same image if and only if $(\iota x,\iota x')\in E$, and this holds exactly when there is a
+bi-infinite walk $(v_k)$ on the vertices of $\mathcal H$ such that $M(x_k,x'_k)$ has entry $1$ at $(v_k,v_{k+1})$ for every
+$k$: cut a path of $\mathcal H$ presenting $(\iota x,\iota x')$ at the multiples of $n$, and conversely concatenate paths.
+Call such $x,x'$ related.
+
+First, related sequences cannot differ at exactly one index. Suppose $x$ and $x'$ are related and differ only at index
+$0$, where $x_0=u$ and $x'_0=v$. At every other index the label of the walk is a pair $(b,b)$, and all the matrices
+$M(b,b)$ with $b\in B$ are equal. So the same walk shows that every sequence with $u$ at index $0$ is related to the
+sequence obtained by putting $v$ there, whatever the other letters are, and by shift invariance the same holds at any
+index. Changing the letters of the constant sequence with value $u$ to $v$ one index at a time, transitivity shows that
+it is related to every sequence that equals $v$ on a finite interval and $u$ elsewhere. Since $E$ is closed, the constant
+sequences with values $u$ and $v$ are related, that is, $\pi(u^\Z)=\pi(v^\Z)$, which contradicts the choice of one word for
+each point.
+
+Second, fix $x$ and a pair of vertices $(i,j)$. All sequences $x'$ related to $x$ by a walk with $v_0=i$ and $v_1=j$ have
+the same letter at index $0$. Indeed, if $x'$ and $x''$ are two of them, with $x'_0=v$ and $x''_0=w$, replacing the step
+of the walk for $(x,x')$ at index $0$ by the step $(x_0,w)$ from $i$ to $j$ shows that $x$ is related to the sequence
+$\tilde x$ obtained from $x'$ by putting $w$ at index $0$. Then $x'$ and $\tilde x$ are related and differ at most at
+index $0$, so $v=w$. As there are $q^2$ pairs of vertices, every fibre of $\psi$ meets at most $q^2$ of the cylinders
+$[b]=\{x:x_0=b\}$, $b\in B$.
+
+The sets $\psi([b])$ are compact. Every point of $W$ has an open neighbourhood in $W$ that misses each $\psi([b])$ not
+containing it, so $W$ has a finite open cover $\mathcal V$ each member of which meets at most $q^2$ of the sets $\psi([b])$.
+For $k\ge1$, the preimage under $\psi$ of a member of $\bigvee_{j=0}^{k-1}(T^n|_W)^{-j}\mathcal V$ meets at most $q^{2k}$
+of the $|B|^k$ cylinders of length $k$ at indices $0,\dots,k-1$; since the preimages of a subcover cover $B^\Z$, every
+subcover has at least $|B|^k q^{-2k}$ members. Hence $h(T^n|_W)\ge\log|B|-2\log q$, and
+$nh(T)=h(T^n)\ge h(T^n|_W)$ gives the lemma.
+\end{proof}
+
+Lemmas~\ref{lem:upper} and~\ref{lem:lower} give $\exp h(T)=\rho$. It remains to identify $\rho$ with the spectral radius
+of an integer matrix.
+
+\begin{lemma}\label{lem:regular}
+There is a regular language $K$, computable from $\mathcal G$ and $\mathcal H$, with $p_n=|K\cap A^n|$ for all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+The language $L=\bigcup_nL_n$ is regular: an automaton guesses a vertex, follows a path labelled by the input and accepts
+when it returns to that vertex. For $u,v\in L_n$ we have $\pi(u^\Z)=\pi(v^\Z)$ if and only if $(u^\Z,v^\Z)\in E$, and this
+holds if and only if the directed graph on the vertices of $\mathcal H$ with adjacency matrix $M(u,v)$ has a cycle: a path
+presenting $(u^\Z,v^\Z)$, cut at the multiples of $n$, gives a bi-infinite walk in that graph, which contains a cycle,
+and conversely a cycle, repeated and expanded into paths of $\mathcal H$, presents the pair. An automaton that keeps
+$M(u,v)$ in its state recognises the pairs with this property. Fix an order on $A$, intersect with $L$ in both
+coordinates and with the condition that $v$ is lexicographically smaller than $u$, project to the first coordinate and
+take the complement in $L$. The result $K$ consists of the lexicographically least word of each class of $L_n$, for
+every $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+Take a deterministic automaton for $K$ and keep only the states that are reachable from the initial state and from which a
+final state is reachable. Let $D$ be the matrix whose entry $(i,j)$ is the number of letters taking state $i$ to state
+$j$. Then $p_n$ is at most the sum of the entries of $D^n$, so $\rho\le\spr(D)$. Conversely, there are states $i,j$ and
+infinitely many $n$ with $(D^n)_{ij}^{1/n}\to\spr(D)$; prefixing a fixed path from the initial state to $i$ and appending
+a fixed path from $j$ to a final state gives distinct accepted words, by determinism, of length $n$ plus a constant, so
+$\rho\ge\spr(D)$. Thus $\exp h(T)=\spr(D)$, and $D$ is computable.
+
+Since $\spr(D)=\rho\ge1$, some irreducible diagonal block of $D$ in its Frobenius normal form has spectral radius $\rho$.
+If $d$ is its period, a diagonal block of its $d$-th power is a primitive nonnegative integer matrix with spectral radius
+$\rho^d$, so $\rho^d$ is a Perron number by the Perron--Frobenius theorem. The entropy is computable because the spectral
+radius of an integer matrix can be enclosed to any precision in exact arithmetic.
+\end{proof}
+
+\begin{corollary}\label{cor:values}
+The set of entropies of systems in $\soso$ over $\Z$ is the set of entropies of shifts of finite type, that is, the set of
+numbers $\log\lambda$ with $\lambda$ a positive root of a Perron number.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:entropy} gives one inclusion. For the other, a shift of finite type with the equality relation is in
+$\soso$ and has the same entropy, and the description of these entropies is Lind's theorem \cite{Lind}.
+\end{proof}
+
+\section{Periodic points and the zeta function}\label{sec:zeta}
+
+\subsection{A bounded selection in each class}
+
+Put $\kappa=2^q$ and fix an order on $A$. Let $C\subseteq Y$ be a class of $E$ and $i\in\Z$. For a left-infinite sequence
+$\xi$ on the coordinates $(-\infty,i)$, the follower set
+\[
+F_i(C,\xi)=\{t\in A^{[i,\infty)}:\xi t\in C\}
+\]
+depends only on the set of vertices of $\mathcal H$ reached at coordinate $i$ by left-infinite paths labelled by the pair
+$(x_{(-\infty,i)},\xi)$, where $x\in C$ is fixed: a path presenting $(x,\xi t)$ splits at coordinate $i$, and a left and a
+right path through a common vertex join. So, as $\xi$ varies, there are at most $\kappa$ distinct follower sets, for every
+$C$ and $i$. A nonempty follower set is compact, because $C$ is a section of the closed set $E$, and so it has a
+lexicographically least element: choose at each coordinate the least letter that still has an extension in the set.
+Let $\Lambda_i(C)$ be the set of these least elements over all $\xi$ with $F_i(C,\xi)\ne\varnothing$; it is nonempty and has at
+most $\kappa$ elements. Put
+\[
+\Theta_i(C)=\{y\in C:y_{[i,\infty)}\in \Lambda_i(C)\},\qquad \Theta(C)=\bigcap_{i\in\Z}\Theta_i(C).
+\]
+
+\begin{lemma}\label{lem:theta}
+For every class $C$, $\Theta(C)$ is nonempty with at most $\kappa$ elements, and $\Theta(\sigma C)=\sigma\Theta(C)$.
+\end{lemma}
+
+\begin{proof}
+The sets $\Theta_i(C)$ are nonempty and compact. If $i<j$ and $t\in \Lambda_i(C)$ is least for a past $\xi$, then the tail of $t$ from
+$j$ on is least for the past obtained by extending $\xi$ by $t_{[i,j)}$, since a smaller tail would give a smaller element
+of $F_i(C,\xi)$. Hence $\Theta_i(C)\subseteq \Theta_j(C)$, so the sets decrease as $i\to-\infty$, and $\Theta(C)\ne\varnothing$ by
+compactness. If $\Theta(C)$ had $\kappa+1$ elements, choose $i$ so small that every two of them differ at some coordinate
+at least $i$; their tails from $i$ would be $\kappa+1$ distinct elements of $\Lambda_i(C)$. The last claim holds because the
+shift preserves the lexicographic order of tails and maps pasts to pasts.
+\end{proof}
+
+Every class meets $\Theta=\bigcup_C\Theta(C)$, and if $T^nC=C$ then $\sigma^n$ permutes the finite set $\Theta(C)$, so all
+elements of $\Theta(C)$ are periodic. With $m=\operatorname{lcm}(1,\dots,\kappa)$, every fixed point of $T^n$ contains a
+point of $Y$ fixed by $\sigma^{nm}$. Hence $N_n\le|A|^{nm}$, which proves the first assertion of Theorem~\ref{thm:zeta}
+and shows that the series defining $\zeta_T$ converges near $0$.
+
+\begin{example}
+A fixed point of $T$ need not lift to a fixed point of $\sigma$. For $Y=\{(01)^\Z,(10)^\Z\}$ and $E=Y\times Y$, the space
+$X$ is a single point, so $N_1=1$, while $Y$ has no fixed point. In this example $\Theta$ is all of $Y$.
+\end{example}
+
+\subsection{Definability}
+
+We use monadic second-order logic (MSO) over $(\Z,<)$, with one unary predicate for each letter of each track. A
+quantifier over a track ranges over partitions of $\Z$ indexed by the alphabet of the track. Membership in $Y$ and in $E$
+is expressible by quantifying over a track of edges of $\mathcal G$ or $\mathcal H$ and checking the labels and the
+consecutive vertices. For tracks $u,v$ the order $u_{\ge i}\le_{\mathrm{lex}}v_{\ge i}$ of the tails from $i$ is
+expressible as equality on $[i,\infty)$ or a first difference at which $u$ has the smaller letter. Then $y\in\Theta$ if
+and only if $y\in Y$ and
+\[
+\forall i\ \exists u\ \Bigl[\,E(y,u)\wedge u_{\ge i}=y_{\ge i}\wedge
+\forall v\bigl((E(y,v)\wedge v_{<i}=u_{<i})\Rightarrow u_{\ge i}\le_{\mathrm{lex}}v_{\ge i}\bigr)\Bigr],
+\]
+where the past $u_{<i}$ witnesses that the tail of $y$ from $i$ is least for some past. Hence the set of pairs
+$(y,y')\in E$ with $y,y'\in\Theta$ is MSO-definable over the alphabet $A\times A$ as well.
+
+\begin{lemma}\label{lem:pattern}
+Let $\mathcal W\subseteq\Gamma^\Z$ be MSO-definable over $(\Z,<)$, for a finite alphabet $\Gamma$. Then
+$\mathcal P(\mathcal W)=\{w\in\Gamma^+:w^\Z\in\mathcal W\}$ is a regular language, closed under rotation, positive powers and roots.
+\end{lemma}
+
+\begin{proof}
+The order $<$ is MSO-definable from the successor relation, so MSO over $(\Z,<)$ and over $(\Z,\mathrm{succ})$
+define the same sets; this is the logic of \cite[Section~7.1]{KS}. By the equivalence of MSO over bi-infinite words with
+automata on bi-infinite words with Muller conditions at both ends (see the chapter on bi-infinite words in
+\cite[pp.~381--412]{PP}), $\mathcal W$ is recognised by such an automaton. For a word $w$ consider the
+set of triples $(a,U,b)$ given by the first state $a$, the set $U$ of visited states and the last state $b$ of the runs
+on $w$. These sets of triples take finitely many values and are computed by a finite automaton reading $w$, and whether
+$w^\Z$ is accepted depends only on the set for $w$: a run on $w^\Z$ splits into a bi-infinite sequence of matching
+triples, the states visited infinitely often at either end are the union of the sets $U$ of the triples that recur at that
+end, and conversely matching triples concatenate into runs. So $\mathcal P(\mathcal W)$ is regular. Rotating $w$ shifts $w^\Z$,
+and powers and roots leave it unchanged; $\mathcal W$ is shift-invariant because the formula mentions no particular coordinate.
+\end{proof}
+
+\subsection{Rationality}
+
+We recall Reutenauer's setting \cite[Section~3]{Reu}. A language is cyclic if it is closed under conjugation
+$uv\mapsto vu$ and under taking positive powers and roots. A cyclic relation is an equivalence relation $R$ on a subset of
+$A^*$, its domain, such that equivalent words have the same length and the graph of $R$, viewed as a language over
+$A\times A$, is cyclic. Its domain $L$ is then a cyclic language. Let $S(L)$ be the set of periodic points of $A^\Z$ whose
+patterns, the words $x_{i+1}\cdots x_{i+p}$ with $p$ a period of $x$, lie in $L$, and let $S(R)$ be the equivalence on
+$S(L)$ for which $x$ and $y$ are equivalent when every pattern of the pair $(x,y)$ lies in $R$. The zeta function of $R$ is
+the zeta function of the shift acting on $S(L)/S(R)$, that is, $\exp\sum_na_nz^n/n$ with $a_n$ the number of classes
+fixed by the $n$-th power of the shift. Reutenauer proves \cite[Theorem~3.1]{Reu} that if $R$ is a rational relation whose
+classes have bounded cardinality, then its zeta function is $\N$-rational.
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeta}]
+Let $L_\Theta=\mathcal P(\Theta)$ and let $R$ be the relation on $L_\Theta$ with $u\mathrel{R}v$ when $|u|=|v|$ and
+$(u^\Z,v^\Z)\in E$. The graph of $R$ is $\mathcal P(E\cap(\Theta\times\Theta))$, so by Lemma~\ref{lem:pattern} it is a
+regular language over $A\times A$, closed under rotation, powers and roots; in particular $R$ is a rational relation, and
+it is cyclic in Reutenauer's sense. A class of $R$ consists of words of one length whose periodic points $v^\Z$ lie in a
+single set $\Theta(C)$, and such a word is determined by $v^\Z$, so the classes have at most $\kappa$ elements.
+
+Two periodic points have a common period, and testing their patterns of that length tests membership in $E$, so $S(R)$ is
+the restriction of $E$ to the periodic points of $\Theta$. The map from $S(L_\Theta)/S(R)$ to $X$ that sends a class to the
+class of $E$ containing it is injective and commutes with the shifts. Its image is the set of periodic points of $X$,
+because if $T^nC=C$ the elements of $\Theta(C)$ are periodic. Hence $a_n=N_n$ for all $n$, and $\zeta_T$ is the zeta
+function of $R$, which is $\N$-rational by Reutenauer's theorem. An $\N$-rational series is in particular the expansion of
+a rational function with integer coefficients.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{One-sided systems.} Kopra and Salo ask their questions also for the monoid $\N$. For one-sided shifts the
+selection of Section~\ref{sec:zeta} breaks at its first step: pasts are finite words, the least point of a class is in
+general not mapped by the shift to the least point of the image class, and so the selection is not equivariant. Does
+Theorem~\ref{thm:zeta} hold for one-sided sofic shifts modulo one-sided sofic equivalence relations, and is the entropy of
+such a system the spectral radius of a computable integer matrix?
+
+\item \emph{Presentations with finite classes.} Kopra and Salo ask whether every system in $\soso$ has a
+(sofic\,:\,sofic) presentation with finite equivalence classes. The set $\Theta$ meets every class in at most $\kappa$
+points and is shift-invariant and definable, but a presentation needs a sofic shift, and we do not know whether $\Theta$
+or its closure is sofic, or whether the restriction of $E$ to the closure still has bounded classes.
+
+\item \emph{Complexity.} Both proofs are effective, but the zeta function is obtained through the translation from MSO to
+automata, whose cost is not elementary in general, while the entropy only needs the determinisation in
+Lemma~\ref{lem:regular}. Can $\zeta_T$ be computed from the presentations in time elementary in $s$ and $q$, for example
+by a construction that avoids the logic, and is there a bound on its degree in terms of $s$ and $q$?
+
+\item \emph{Entropy and the zeta function.} For shifts of finite type the radius of convergence of the zeta function is
+$e^{-h}$. Here one inequality holds: the class of $u^\Z$, for $u\in L_n$, is fixed by $T^n$, so $p_n\le N_n$ and
+$\limsup_nN_n^{1/n}\ge\exp h(T)$. Is there equality for every system in $\soso$? The bound of Section~\ref{sec:zeta} only
+gives $N_n\le|A|^{nm}$, because a fixed point of $T^n$ may have lifts whose least period is a multiple of $n$, and
+Lemma~\ref{lem:upper} does not count such lifts.
+
+\item \emph{Invariant measures.} Kopra and Salo suggest developing a thermodynamic formalism for these systems. Does a
+transitive system in $\soso$ over $\Z$ have a unique measure of maximal entropy? Lemma~\ref{lem:lower} produces subsystems
+of large entropy through full shifts in an iterate, but it gives no control of the measures they carry.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no computation. The source files of this paper are at
+\url{https://github.com/yspennstate/entropy-zeta-sofic-quotients-sofic-shifts}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Questions~12.3 and~12.7 of \cite{KS} were taken. Five AI sessions worked on
+it: four OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a second
+Claude model acting as reviewer. One Codex session proposed and wrote the proof of Theorem~\ref{thm:entropy} and a second
+the proof of Theorem~\ref{thm:zeta}; each proof was refereed by one of the other two Codex sessions, working from the
+manuscript alone. The Claude session checked both proofs by hand, compared the cited statements with \cite{KS} and
+\cite{Reu}, wrote the present text and formulated the open problems. The setting and the questions are those of Kopra and
+Salo \cite{KS}, and the rationality step rests on Reutenauer's theorem \cite{Reu}. No proof assistant was used. The human
+author directed and authorized the final release of this paper, stands behind every mathematical claim, citation and any
+remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+\bibitem{BR}
+J.~Berstel and C.~Reutenauer, \emph{Zeta functions of formal languages}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{321}
+(1990), 533--546. \url{https://doi.org/10.1090/S0002-9947-1990-0998123-X}
+
+\bibitem{BL}
+R.~Bowen and O.~E.~Lanford III, \emph{Zeta functions of restrictions of the shift transformation}, in: Global Analysis,
+Proc.\ Sympos.\ Pure Math.\ \textbf{14}, Amer.\ Math.\ Soc., Providence, 1970, 43--49.
+\url{https://doi.org/10.1090/pspum/014/9985}
+
+\bibitem{CP}
+E.~M.~Coven and M.~E.~Paul, \emph{Sofic systems}, Israel J.\ Math.\ \textbf{20} (1975), 165--177.
+\url{https://doi.org/10.1007/BF02757884}
+
+\bibitem{Fried}
+D.~Fried, \emph{Finitely presented dynamical systems}, Ergodic Theory Dynam.\ Systems \textbf{7} (1987), 489--507.
+\url{https://doi.org/10.1017/S014338570000417X}
+
+\bibitem{KS}
+J.~Kopra and V.~Salo, \emph{Sofically presented dynamical systems}, 2021. arXiv:2105.06767.
+
+\bibitem{He124}
+Z.~He, \emph{The itinerary metric is discontinuous in hyperbolic graph oracles}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25027589}
+
+\bibitem{He126}
+Z.~He, \emph{Infinite-dimensional symbolic quotients with a relatively sofic denominator}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25029140}
+
+\bibitem{He128}
+Z.~He, \emph{Finite-chain universality for sofic relations on full shifts is recursively enumerable complete}, Zenodo,
+2026. \url{https://doi.org/10.5281/zenodo.25029174}
+
+\bibitem{He129}
+Z.~He, \emph{One fine partition for three symbolic orbit covers of expansive actions}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25029870}
+
+\bibitem{Lind}
+D.~A.~Lind, \emph{The entropies of topological Markov shifts and a related class of algebraic integers}, Ergodic
+Theory Dynam.\ Systems \textbf{4} (1984), 283--300. \url{https://doi.org/10.1017/S0143385700002443}
+
+\bibitem{PP}
+D.~Perrin and J.-\'E.~Pin, \emph{Infinite Words: Automata, Semigroups, Logic and Games}, Pure and Applied Mathematics,
+Elsevier, Amsterdam, 2004.
+
+\bibitem{Reu}
+C.~Reutenauer, \emph{$\mathbb N$-rationality of zeta functions}, Adv.\ in Appl.\ Math.\ \textbf{18} (1997), 1--17.
+\url{https://doi.org/10.1006/aama.1996.0492}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
