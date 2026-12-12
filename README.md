@@ -1,5 +1,7 @@
 # Entropy and periodic points of sofic shifts modulo sofic equivalence relations
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25115737.svg)](https://doi.org/10.5281/zenodo.25115737)
+
 Yitzchak Shmalo
 
 ## Abstract
