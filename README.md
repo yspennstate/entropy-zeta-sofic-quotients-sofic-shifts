@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25115737.svg)](https://doi.org/10.5281/zenodo.25115737)
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25164096
+
 Yitzchak Shmalo
 
 ## Abstract
