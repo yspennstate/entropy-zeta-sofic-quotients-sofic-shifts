@@ -12,6 +12,6 @@ Kopra and Salo ask whether the entropy of a sofic shift modulo a sofic equivalen
 
 ## Files
 
-- `entropy-zeta-sofic-quotients-sofic-shifts.tex`, `entropy-zeta-sofic-quotients-sofic-shifts.pdf`: the paper.
+- `entropy-zeta-sofic-quotients-sofic-shifts.tex`, [`entropy-zeta-sofic-quotients-sofic-shifts.pdf`](entropy-zeta-sofic-quotients-sofic-shifts.pdf): the paper.
 
 No computation is needed for the proofs.
